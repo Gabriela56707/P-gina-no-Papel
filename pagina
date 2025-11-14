@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oie</title>
+
+  <style>
+    /* deixa a página ocupando toda a tela */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* define o fundo e a cor do texto */
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: Arial;
+      display: flex;           /* usado para centralizar */
+      align-items: center;     /* centralização vertical */
+      justify-content: center; /* centralização horizontal */
+    }
+
+    /* estilo do texto maior no centro */
+    .greeting {
+      font-size: 6rem;
+      margin: 0;
+      text-shadow:
+        0 0 8px rgba(0,255,0,0.25),
+        0 0 20px rgba(0,255,0,0.12); /* brilho leve */
+      transition: transform 200ms, opacity 200ms; /* deixado suave */
+    }
+
+    /* classe que faz o texto pulsar */
+    .pulsing {
+      animation: pulse 1.6s infinite;
+    }
+
+    /* animação usada no pulso */
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity: 1; }
+      50%  { transform: scale(1.03); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ajusta o tamanho do texto em telas pequenas */
+    @media (max-width: 480px) {
+      .greeting {
+        font-size: 3.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- texto exibido no meio da tela -->
+  <h1 id="greet" class="greeting">oi...</h1>
+
+  <script>
+    // pega o texto pelo id
+    const greet = document.getElementById('greet');
+
+    // função que alterna o efeito de pulsar
+    function togglePulse() {
+      greet.classList.toggle('pulsing');
+    }
+
+    // quando o texto é clicado, faz um efeito de apertar e libera o pulso
+    greet.addEventListener('click', () => {
+      greet.style.transform = 'scale(0.98)'; 
+      setTimeout(() => greet.style.transform = '', 120);
+      togglePulse();
+    });
+
+    // liga o efeito automaticamente quando a página carrega
+    window.addEventListener('load', () => {
+      setTimeout(() => greet.classList.add('pulsing'), 400);
+    });
+
+    // permite ativar usando Enter ou espaço
+    greet.setAttribute('tabindex', '0');
+    greet.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        togglePulse();
+      }
+    });
+  </script>
+</body>
+</html>
